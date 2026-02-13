@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #141414;
+  --color-background-light: #f7f7f7;
+  --color-background-dark: #191919;
+}
+
+/* Map Tailwind's dark: variant to our data-theme attribute */
+@variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f7f7;
+  --foreground: #141414;
+  --card: #ffffff;
+  --header-bg: #ffffff;
+  --text-main: #141414;
+  --text-muted: rgba(20, 20, 20, 0.6);
+  --border-subtle: rgba(20, 20, 20, 0.15);
+  --input-bg: rgba(20, 20, 20, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme='dark'] {
+  --background: #191919;
+  --foreground: #f7f7f7;
+  --card: #222222;
+  --header-bg: #222222;
+  --text-main: #f7f7f7;
+  --text-muted: rgba(247, 247, 247, 0.5);
+  --border-subtle: rgba(247, 247, 247, 0.15);
+  --input-bg: rgba(247, 247, 247, 0.08);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background) !important;
+  color: var(--text-main) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #444444;
+}
+
+.transition-all {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
